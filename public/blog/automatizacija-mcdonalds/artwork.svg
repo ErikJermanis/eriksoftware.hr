@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="800" viewBox="0 0 2000 800" role="img" aria-labelledby="title desc">
+  <title id="title">Burger i automatizacija</title>
+  <desc id="desc">Originalna ilustracija: burger rastavljen po slojevima i plavi zupčanik spojeni procesnom linijom. Bez logotipa ili zaštitnih znakova.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#bcb9af" stroke-width="1" opacity=".4"/>
+    </pattern>
+  </defs>
+  <path fill="#f0ede4" d="M0 0H2000V800H0z"/>
+  <path fill="url(#grid)" d="M0 0H2000V800H0z"/>
+  <path d="M220 400H560" fill="none" stroke="#faf7ee" stroke-width="28" stroke-linejoin="round"/><path d="M220 400H560" fill="none" stroke="#3d56e7" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M1040 400H1100" fill="none" stroke="#faf7ee" stroke-width="28" stroke-linejoin="round"/><path d="M1040 400H1100" fill="none" stroke="#3d56e7" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M1500 400H1780" fill="none" stroke="#faf7ee" stroke-width="28" stroke-linejoin="round"/><path d="M1500 400H1780" fill="none" stroke="#3d56e7" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="220" cy="400" r="24" fill="#3d56e7"/><circle cx="220" cy="400" r="8" fill="#faf7ee"/>
+  <path d="M580.0 300Q580.0 170 800 170Q1020.0 170 1020.0 300z" fill="#faf7ee" stroke="#1c1c16" stroke-width="4" stroke-linejoin="round"/>
+  <ellipse cx="680" cy="240" rx="11" ry="5" fill="#1c1c16" transform="rotate(-20 680 240)"/>
+  <ellipse cx="750" cy="215" rx="11" ry="5" fill="#1c1c16" transform="rotate(10 750 215)"/>
+  <ellipse cx="830" cy="220" rx="11" ry="5" fill="#1c1c16" transform="rotate(-15 830 220)"/>
+  <ellipse cx="905" cy="242" rx="11" ry="5" fill="#1c1c16" transform="rotate(20 905 242)"/>
+  <ellipse cx="790" cy="265" rx="11" ry="5" fill="#1c1c16" transform="rotate(5 790 265)"/>
+  <circle cx="660" cy="340" r="13" fill="#3d56e7"/>
+  <circle cx="730" cy="340" r="13" fill="#3d56e7"/>
+  <circle cx="800" cy="340" r="13" fill="#3d56e7"/>
+  <circle cx="870" cy="340" r="13" fill="#3d56e7"/>
+  <circle cx="940" cy="340" r="13" fill="#3d56e7"/>
+  <path d="M570.0 380H1030.0V404H940L910 434L880 404H710L680 430L650 404H570.0z" fill="#d9c952" stroke="#1c1c16" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="585.0" y="454" width="430" height="72" rx="36" fill="#1c1c16"/>
+  <path d="M650.0 478H730.0M790.0 500H880.0M920.0 480H960.0" stroke="#f0ede4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M580.0 566H1020.0V608Q1020.0 638 990.0 638H610.0Q580.0 638 580.0 608z" fill="#faf7ee" stroke="#1c1c16" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M1456.5 378.4L1489.4 384.3L1489.4 415.7L1456.5 421.6L1446.4 459.5L1471.8 481.1L1456.2 508.2L1424.7 497.0L1397.0 524.7L1408.2 556.2L1381.1 571.8L1359.5 546.4L1321.6 556.5L1315.7 589.4L1284.3 589.4L1278.4 556.5L1240.5 546.4L1218.9 571.8L1191.8 556.2L1203.0 524.7L1175.3 497.0L1143.8 508.2L1128.2 481.1L1153.6 459.5L1143.5 421.6L1110.6 415.7L1110.6 384.3L1143.5 378.4L1153.6 340.5L1128.2 318.9L1143.8 291.8L1175.3 303.0L1203.0 275.3L1191.8 243.8L1218.9 228.2L1240.5 253.6L1278.4 243.5L1284.3 210.6L1315.7 210.6L1321.6 243.5L1359.5 253.6L1381.1 228.2L1408.2 243.8L1397.0 275.3L1424.7 303.0L1456.2 291.8L1471.8 318.9L1446.4 340.5z" fill="#faf7ee" stroke="#3d56e7" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="1300" cy="400" r="112" fill="none" stroke="#3d56e7" stroke-width="4" stroke-dasharray="10 14"/>
+  <circle cx="1300" cy="400" r="54" fill="#3d56e7"/>
+  <circle cx="1300" cy="400" r="18" fill="#faf7ee"/>
+  <circle cx="1100" cy="400" r="12" fill="#faf7ee" stroke="#3d56e7" stroke-width="5"/>
+  <circle cx="1500" cy="400" r="12" fill="#faf7ee" stroke="#3d56e7" stroke-width="5"/>
+  <path d="M1760 380H1800V420H1760z" fill="#d9c952" stroke="#1c1c16" stroke-width="4"/>
+  <g fill="none" stroke="#1c1c16" stroke-width="2">
+    <path d="M20 60V20H60M1940 20H1980V60M20 740V780H60M1940 780H1980V740"/>
+  </g>
+</svg>
