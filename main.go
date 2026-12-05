@@ -66,6 +66,12 @@ func handlerWithPosts(posts []blog.Post) (http.Handler, error) {
 		}
 		redirectCanonical(w, r, post.Path())
 	})
+	// Brand reference for this site and related projects. Deliberately not
+	// indexed, not in the sitemap and not linked from any page.
+	mux.HandleFunc("GET /design-language", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex, follow")
+		templ.Handler(pages.DesignLanguage()).ServeHTTP(w, r)
+	})
 	mux.Handle("GET /assets/", http.StripPrefix("/assets/", http.FileServer(http.FS(static))))
 	mux.HandleFunc("GET /favicon.ico", func(w http.ResponseWriter, r *http.Request) {
 		http.ServeFileFS(w, r, static, "favicon.ico")

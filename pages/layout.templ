@@ -7,7 +7,7 @@ import (
 
 templ layout(meta metadata) {
 	<!DOCTYPE html>
-	<html lang="hr">
+	<html lang={ meta.lang() }>
 		<head>
 			<meta charset="utf-8"/>
 			<meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -20,7 +20,7 @@ templ layout(meta metadata) {
 				<meta name="robots" content="max-image-preview:large"/>
 			}
 			<meta property="og:type" content={ meta.kind() }/>
-			<meta property="og:locale" content="hr_HR"/>
+			<meta property="og:locale" content={ meta.locale() }/>
 			<meta property="og:site_name" content="Erik Software"/>
 			<meta property="og:title" content={ meta.Title }/>
 			<meta property="og:description" content={ meta.Description }/>
@@ -51,6 +51,9 @@ templ layout(meta metadata) {
 			<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 			<script>document.documentElement.classList.add("js");</script>
 			<link rel="stylesheet" href="/assets/styles.css"/>
+			if meta.Stylesheet != "" {
+				<link rel="stylesheet" href={ meta.Stylesheet }/>
+			}
 			<script type="application/ld+json">
 				{
 					"@context": "https://schema.org",

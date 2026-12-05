@@ -1,0 +1,698 @@
+package pages
+
+// DesignLanguage is the brand reference at /design-language. It is served
+// with noindex, kept out of the sitemap and not linked from the site. It uses
+// the real styles.css, so every component shown here is the live one.
+templ DesignLanguage() {
+	@layout(metadata{
+		Title:       "Design language | Erik Software",
+		Description: "How Erik Software looks and sounds: colour, type, shape, components, motion and voice, for the website, documents and apps.",
+		Canonical:   "https://eriksoftware.hr/design-language",
+		NoIndex:     true,
+		Lang:        "en",
+		Stylesheet:  "/assets/design-language.css",
+	}) {
+		<section class="hero dl-hero" aria-labelledby="dl-title">
+			<div class="wrap">
+				<span class="eyebrow">Design language · reference</span>
+				<h1 id="dl-title">Erik Software design language</h1>
+				<div class="dl-hero-grid">
+					<div class="hero-copy">
+						<p class="hero-lead">Warm paper, black ink, one blue and one highlighter. Hard edges, mono labels, and small mock-ups of real work instead of decoration.</p>
+						<p>This page describes how the brand looks and sounds so that the website, documents made in typsting and apps like the CRM all belong together. It loads the site’s own <code>styles.css</code>, so every component shown here is the real one.</p>
+					</div>
+					<dl class="dl-facts">
+						<div><dt class="mono">Source of truth</dt><dd><code>eriksoftware.hr/public/styles.css</code></dd></div>
+						<div><dt class="mono">Used by</dt><dd>eriksoftware.hr · typsting · crm.eriksoftware.hr</dd></div>
+						<div><dt class="mono">Visibility</dt><dd>Not linked, not indexed, not in the sitemap</dd></div>
+					</dl>
+				</div>
+				<nav class="dl-toc" aria-label="On this page">
+					<a href="#principles">01 Principles</a>
+					<a href="#colour">02 Colour</a>
+					<a href="#type">03 Type</a>
+					<a href="#shape">04 Shape &amp; space</a>
+					<a href="#components">05 Components</a>
+					<a href="#imagery">06 Imagery</a>
+					<a href="#motion">07 Motion</a>
+					<a href="#voice">08 Voice</a>
+					<a href="#elsewhere">09 Other media</a>
+					<a href="#tokens">10 Tokens</a>
+				</nav>
+			</div>
+		</section>
+		@dlPrinciples()
+		@dlColour()
+		@dlType()
+		@dlShape()
+		@dlComponents()
+		@dlImagery()
+		@dlMotion()
+		@dlVoice()
+		@dlElsewhere()
+		@dlTokens()
+	}
+}
+
+templ dlHead(id, eyebrow, title string) {
+	<div class="section-head">
+		<span class="eyebrow">{ eyebrow }</span>
+		<div>
+			<h2 id={ id + "-title" }>{ title }</h2>
+			{ children... }
+		</div>
+	</div>
+}
+
+templ dlCode(label, code string) {
+	<div class="article-code dl-code">
+		<p class="mono">{ label }</p>
+		<pre><code>{ code }</code></pre>
+	</div>
+}
+
+templ dlPrinciples() {
+	<section class="section dl-section" id="principles" aria-labelledby="principles-title">
+		<div class="wrap">
+			@dlHead("principles", "01 Principles", "Plain, exact and a little bit printed") {
+				<p>The brand should feel like a well-made tool and a printed spec sheet: calm, direct and trustworthy, never flashy. These rules decide most questions before they come up.</p>
+			}
+			<ol class="dl-principles">
+				<li>
+					<span class="step-number">01</span>
+					<h3>Paper and ink</h3>
+					<p>Warm off-white surfaces, near-black text. No pure white pages, no pure black. Colour is the exception, not the base.</p>
+				</li>
+				<li>
+					<span class="step-number">02</span>
+					<h3>Hard edges</h3>
+					<p>No rounded corners, no blur, no gradients for show. 1px carbon borders and offset shadows that look cut, not lit.</p>
+				</li>
+				<li>
+					<span class="step-number">03</span>
+					<h3>Colour has meaning</h3>
+					<p>Blue marks what I do. Gold marks what the client does. Neither is used just to decorate.</p>
+				</li>
+				<li>
+					<span class="step-number">04</span>
+					<h3>Mono labels, sans words</h3>
+					<p>Short uppercase Azeret Mono labels say what something is. Space Grotesk carries everything meant to be read.</p>
+				</li>
+				<li>
+					<span class="step-number">05</span>
+					<h3>Show the work</h3>
+					<p>Illustrate with small mock-ups of real outputs (a tool window, a tag, a stamp) on grid paper. No stock photos, no icon sets.</p>
+				</li>
+				<li>
+					<span class="step-number">06</span>
+					<h3>Works without the extras</h3>
+					<p>Motion plays once and respects reduced motion. Without JavaScript every interactive piece shows its content as a plain list.</p>
+				</li>
+			</ol>
+		</div>
+	</section>
+}
+
+templ dlColour() {
+	<section class="section dl-section dl-section--paper" id="colour" aria-labelledby="colour-title">
+		<div class="wrap">
+			@dlHead("colour", "02 Colour", "Seven tokens, two of them loud") {
+				<p>Most of any surface is stock, paper and carbon. Blue appears in small, deliberate amounts. Gold is rarer still: a highlighter, not a fill.</p>
+			}
+			<div class="dl-swatches">
+				for _, c := range designColors {
+					<article class="dl-swatch">
+						<div class={ "dl-swatch-chip", "dl-bg-" + c.Name }></div>
+						<div class="dl-swatch-body">
+							<h3 class="mono">{ c.Name }</h3>
+							<p class="dl-swatch-role">{ c.Role }</p>
+							<p class="dl-swatch-values"><code>{ c.Hex }</code><code>rgb({ rgbText(c.Hex) })</code><code>var(--{ c.Name })</code></p>
+							<p class="dl-swatch-use">{ c.Use }</p>
+						</div>
+					</article>
+				}
+			</div>
+			<div class="dl-ratio" aria-label="Rough share of a typical page by colour">
+				<span class="dl-bg-stock" style="flex: 46">stock</span>
+				<span class="dl-bg-paper" style="flex: 30">paper</span>
+				<span class="dl-bg-carbon" style="flex: 16">carbon</span>
+				<span class="dl-bg-blue" style="flex: 6">blue</span>
+				<span class="dl-bg-gold" style="flex: 2"></span>
+			</div>
+			<p class="dl-caption">Roughly how much of a page each colour takes. Gold is the sliver on the right.</p>
+			<div class="dl-split">
+				<div>
+					<h3>Blue is me, gold is the client</h3>
+					<p>When a tag, stamp or highlight marks an action, its colour says <b>who acts</b>. In the process section “Razgovaramo.” and “Koristite.” are gold because the client takes part; “Skiciram.” and “Gradim.” are blue because I do the work. Check this before reusing a colour for decoration.</p>
+					<p class="dl-tags"><span class="story-tag">Razgovaramo.</span><span class="story-tag story-tag--me">Skiciram.</span><span class="story-tag story-tag--me">Gradim.</span><span class="story-tag">Koristite.</span></p>
+				</div>
+				<div>
+					<h3>Surfaces</h3>
+					<ul class="dl-list">
+						<li><b>Stock</b> is the page. Sections alternate stock and paper, separated by a 1px carbon line.</li>
+						<li><b>Paper</b> is anything raised: cards, windows, the reading area.</li>
+						<li><b>Carbon</b> is for the blog band, the footer, code and terminal mock-ups. On carbon, the accent switches to gold for hover, focus and eyebrow squares.</li>
+						<li><b>Blue</b> as a full surface is rare: one service card in three, a tag, a button on hover.</li>
+					</ul>
+				</div>
+			</div>
+			<h3 class="dl-subhead">Contrast</h3>
+			<div class="dl-table-scroll">
+				<table class="dl-table">
+					<thead>
+						<tr><th scope="col">Pair</th><th scope="col">Ratio</th><th scope="col">WCAG</th><th scope="col">Use</th></tr>
+					</thead>
+					<tbody>
+						for _, p := range designContrast {
+							<tr>
+								<td>
+									<span class={ "dl-pair", p.Swatch(p.BG) }><span class={ p.Swatch(p.FG) }></span></span>
+									<code>{ p.FG }</code> on <code>{ p.BG }</code>
+								</td>
+								<td class="dl-num">{ p.RatioText() }</td>
+								<td>{ p.Verdict() }</td>
+								<td>{ p.Note }</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+			<p class="dl-caption">Calculated from the hex values on this page. Blue on paper is fine for links and labels, but keep long text carbon. Gold is never a text colour on light surfaces.</p>
+			<h3 class="dl-subhead">Other values in styles.css</h3>
+			<p class="dl-note">These have no token. Reuse them where they fit instead of inventing near-copies.</p>
+			<ul class="dl-extras">
+				for _, e := range designExtraColors {
+					<li><span class="dl-extra-chip" { templ.Attributes{"style": "background:" + e.Value}... }></span><code>{ e.Value }</code><span>{ e.Use }</span></li>
+				}
+			</ul>
+		</div>
+	</section>
+}
+
+templ dlType() {
+	<section class="section dl-section" id="type" aria-labelledby="type-title">
+		<div class="wrap">
+			@dlHead("type", "03 Type", "Two families, used for different jobs") {
+				<p>Space Grotesk for everything read; Azeret Mono for short labels that name or count things. Headings are bold, tight and set in sentence case.</p>
+			}
+			<div class="dl-fonts">
+				<article class="dl-font">
+					<p class="mono">Sans · Space Grotesk</p>
+					<p class="dl-font-glyphs">Aa Čć Šš Žž Đđ</p>
+					<p class="dl-font-weights"><span style="font-weight: 400">Regular 400</span><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">SemiBold 600</span><span style="font-weight: 700">Bold 700</span></p>
+				</article>
+				<article class="dl-font dl-font--mono">
+					<p class="mono">Mono · Azeret Mono</p>
+					<p class="dl-font-glyphs">AA 0123 →✓</p>
+					<p class="dl-font-weights"><span style="font-weight: 500">Medium 500</span><span style="font-weight: 600">SemiBold 600</span></p>
+				</article>
+			</div>
+			<ol class="dl-type">
+				for _, t := range designType {
+					<li>
+						<p class="mono dl-type-name">{ t.Name }</p>
+						<p class={ "dl-type-sample", t.Class }>{ t.Sample }</p>
+						<p class="dl-type-spec"><code>{ t.Spec }</code><span>{ t.Use }</span></p>
+					</li>
+				}
+			</ol>
+			<div class="dl-split">
+				<div>
+					<h3>Rules</h3>
+					<ul class="dl-list">
+						<li>Headings use negative tracking: −0.035em at display sizes, −0.02em around 20px. Body text has none.</li>
+						<li>Mono is always uppercase, short (one to four words) and never a full sentence.</li>
+						<li>Supporting text goes muted, not smaller and lighter. Weight 300 is never used.</li>
+						<li>Emphasis in running text is <b>bold carbon</b>, or the <span class="dl-highlight">gold highlighter</span> on the one phrase that matters. Never italics for emphasis.</li>
+						<li>Numbers that matter (prices, stats) are set big and bold; the unit goes small and muted beside them.</li>
+					</ul>
+				</div>
+				<div>
+					@dlCode("Load the fonts (web)", designFontsLink)
+					@dlCode("The mono label (.mono, .eyebrow)", designMonoCSS)
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ dlShape() {
+	<section class="section dl-section dl-section--paper" id="shape" aria-labelledby="shape-title">
+		<div class="wrap">
+			@dlHead("shape", "04 Shape & space", "Ruled lines, square corners, cut shadows") {
+				<p>Structure comes from lines, not from cards floating on shadows. Boxes share borders like cells in a table.</p>
+			}
+			<div class="dl-shapes">
+				<figure>
+					<div class="dl-shape dl-shape--border"></div>
+					<figcaption><b>Border</b><code>1px solid var(--carbon)</code>Every box edge.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--rule"><i></i><i></i><i></i></div>
+					<figcaption><b>Hairline</b><code>1px solid var(--rule)</code>Dividers inside a bordered box.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--dashed"></div>
+					<figcaption><b>Dashed</b><code>border-style: dashed</code>A draft or sketch, not finished work.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--blue"></div>
+					<figcaption><b>Feature shadow</b><code>8px 8px 0 var(--blue)</code>The one card a section is about.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--pop"></div>
+					<figcaption><b>Pop shadow</b><code>4px 4px 0 var(--carbon)</code>Something that just appeared: a toast.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--avatar"><img src="/assets/profil_web.jpg" width="56" height="56" alt="" loading="lazy"/></div>
+					<figcaption><b>Photo shadow</b><code>3px 3px 0 var(--blue)</code>Small square photos (8px at 165px).</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--grid"></div>
+					<figcaption><b>Grid paper</b><code>20px · rule at 35%</code>The stage behind every mock-up.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-shape dl-shape--accent"></div>
+					<figcaption><b>Accent rule</b><code>4px left · var(--blue)</code>Callouts and notes; 2px for quotes.</figcaption>
+				</figure>
+			</div>
+			<div class="dl-split">
+				<div>
+					<h3>Layout</h3>
+					<ul class="dl-list">
+						<li><b>Container:</b> <code>.wrap</code>, max 1200px with 24px on each side (16px on phones).</li>
+						<li><b>Sections:</b> <code>clamp(80px, 9vw, 120px)</code> top and bottom, a 1px carbon line between them, backgrounds alternating stock and paper.</li>
+						<li><b>Section head:</b> eyebrow in a narrow left column, heading and intro on the right. One column below 960px.</li>
+						<li><b>Joined grids:</b> the container draws the top and left border, each cell the right and bottom, so lines never double.</li>
+						<li><b>Reading width:</b> 680–780px for paragraphs, 760px for articles.</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Breakpoints and spacing</h3>
+					<ul class="dl-list">
+						<li><b>960px:</b> multi-column grids collapse to one column.</li>
+						<li><b>700px:</b> phone layout: menu button, swipeable card rows, tighter padding.</li>
+						<li><b>Spacing:</b> there is no strict scale. Values that recur are 6, 8, 12, 14, 16, 20, 24, 28, 32 and 40px inside components, and <code>clamp()</code> ranges between sections.</li>
+						<li><b>Touch targets:</b> at least 44 × 44px; menu links and options are 48px tall.</li>
+						<li><b>Focus:</b> a 3px blue outline with 3px offset (gold on carbon). Never removed.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ dlSpecimen(name, classes string) {
+	<figure class="dl-specimen">
+		<div class="dl-stage">
+			{ children... }
+		</div>
+		<figcaption><b>{ name }</b><code>{ classes }</code></figcaption>
+	</figure>
+}
+
+templ dlComponents() {
+	<section class="section dl-section" id="components" aria-labelledby="components-title">
+		<div class="wrap">
+			@dlHead("components", "05 Components", "The parts the site is built from") {
+				<p>Live components with their class names. Reuse these before making new ones; when a new one is needed, build it from the same tokens, borders and labels.</p>
+			}
+			<div class="dl-specimens">
+				@dlSpecimen("Eyebrow", ".eyebrow") {
+					<span class="eyebrow">Konzultacije</span>
+				}
+				@dlSpecimen("Tags: who acts", ".story-tag · .story-tag--me") {
+					<p class="dl-tags"><span class="story-tag">Razgovaramo.</span><span class="story-tag story-tag--me">Gradim.</span></p>
+				}
+				@dlSpecimen("Service tag with price", ".mirror-tag · .mirror-price") {
+					<p><span class="mirror-tag">Podrška pri razvoju</span><span class="mirror-price">80&nbsp;€ / sat</span></p>
+				}
+				@dlSpecimen("Status tags", ".mock-tag · .mock-tag--blue") {
+					<p class="dl-tags"><b class="mock-tag mock-tag--blue">automatski</b><b class="mock-tag">ostaje Vama</b></p>
+				}
+				@dlSpecimen("Primary action", ".consulting-cta a") {
+					<div class="consulting-cta dl-flush">
+						<a href="#components">Pišite mi →</a>
+						<span>Konzultacije: <b>80&nbsp;€ po satu</b>.</span>
+					</div>
+				}
+				@dlSpecimen("Square buttons", ".story-btn") {
+					<p class="dl-tags"><button class="story-btn" type="button" aria-label="Previous">←</button><button class="story-btn" type="button" aria-label="Next">→</button></p>
+				}
+				@dlSpecimen("Chips and flow", ".service-band · .service-chip · --done") {
+					<div class="service-band dl-band">
+						<ul class="service-chips">
+							<li class="service-chip">Narudžba</li>
+							<li class="service-arrow dl-arrow">→</li>
+							<li class="service-chip">Tablica <b>✓</b></li>
+							<li class="service-arrow dl-arrow">→</li>
+							<li class="service-chip service-chip--done">Račun <b>✓</b></li>
+						</ul>
+					</div>
+				}
+				@dlSpecimen("Address bar", ".service-url · .service-live") {
+					<div class="service-url"><i class="service-lock"></i><span>vasa-tvrtka.hr</span><b class="service-live">online</b></div>
+				}
+				@dlSpecimen("Tool window", ".mock · .mock-head · .mock-list") {
+					<div class="mock">
+						<div class="mock-head"><span>Bilješke s razgovora</span><i></i></div>
+						<ul class="mock-list">
+							<li><span>Ručni unos narudžbi</span><b class="mock-tag mock-tag--blue">automatizirati</b></li>
+							<li><span>Razgovor s kupcima</span><b class="mock-tag">ostaje Vama</b></li>
+						</ul>
+					</div>
+				}
+				@dlSpecimen("Sketch with stamp", ".mock--sketch · .mock-bar · .mock-stamp") {
+					<div class="mock mock--sketch">
+						<div class="mock-head"><span>Idejno rješenje · skica</span><i></i></div>
+						<div class="mock-body">
+							<p class="mock-label">Vrijeme na ručni posao</p>
+							<div class="mock-bar"><span>Prije</span><i style="--w: 100%"></i></div>
+							<div class="mock-bar"><span>Poslije</span><i class="is-blue" style="--w: 24%"></i></div>
+						</div>
+						<span class="mock-stamp">Idemo dalje ✓</span>
+					</div>
+				}
+				@dlSpecimen("Terminal", ".mock--term · .mock-term") {
+					<div class="mock mock--term">
+						<div class="mock-head"><span>Izrada</span><i></i></div>
+						<ol class="mock-term">
+							<li>› gradim uz AI</li>
+							<li><b>✓</b> sigurnost</li>
+							<li><b>✓</b> kvaliteta</li>
+						</ol>
+					</div>
+				}
+				@dlSpecimen("Toast and stats", ".mock-toast · .mock-stats") {
+					<div class="mock mock--live">
+						<div class="mock-toast">
+							<span class="mock-check">✓</span>
+							<div><strong>Rješenje je pušteno u rad</strong><span>Spremno za korištenje</span></div>
+						</div>
+						<dl class="mock-stats">
+							<div><dt>Učenje</dt><dd>0 h</dd></div>
+							<div><dt>Prilagodba</dt><dd>0 h</dd></div>
+						</dl>
+					</div>
+				}
+				@dlSpecimen("Choice with highlighter", ".mirror-opt[aria-checked]") {
+					<div class="dl-choices" aria-hidden="true">
+						<button class="mirror-opt" type="button" tabindex="-1" aria-checked="true"><span>„Ne znam odakle početi.”</span></button>
+						<button class="mirror-opt" type="button" tabindex="-1" aria-checked="false"><span>„Je li ovo sigurno?”</span></button>
+					</div>
+				}
+				@dlSpecimen("Questions", ".price-faq details") {
+					<div class="price-faq dl-faq">
+						<details open>
+							<summary>When to use this?</summary>
+							<p>Short questions with a one-paragraph answer. Blue mono plus and minus, hairlines between.</p>
+						</details>
+						<details>
+							<summary>Can several be open?</summary>
+							<p>Yes. It is plain details and summary, no script.</p>
+						</details>
+					</div>
+				}
+			</div>
+			<h3 class="dl-subhead">Cards and surfaces</h3>
+			<div class="dl-wide dl-cards">
+				<div class="price-grid">
+					<article class="price-card">
+						<h3 class="mono">Izrada softwarea</h3>
+						<p class="price-amount">2.000–8.000&nbsp;€</p>
+						<p class="price-note"><b>Većina projekata.</b> Manji poslovi kreću od 800&nbsp;€.</p>
+						<p class="price-foot">Fiksna cijena, dogovorena unaprijed</p>
+					</article>
+					<article class="price-card">
+						<h3 class="mono">Hosting i održavanje</h3>
+						<p class="price-amount"><small>od</small> 950&nbsp;€ <small>/ god.</small></p>
+						<p class="price-note">Za software koji izradim ja, ili ga Vi izradite uz AI.</p>
+						<p class="price-foot">Server, kopije i ažuriranja uključeni</p>
+					</article>
+				</div>
+				<aside class="hero-card dl-feature">
+					<div class="hero-body">
+						<span class="mono">Moj pristup</span>
+						<strong>Jednostavna rješenja.<br/>Konkretni rezultati.</strong>
+						<p>The feature card: paper or stock, carbon border, 8px blue shadow. One per section at most.</p>
+					</div>
+				</aside>
+			</div>
+			<p class="dl-caption"><code>.price-grid · .price-card · .price-amount · .price-note b · .price-foot</code> and <code>.hero-card</code></p>
+			<div class="dl-wide blog-section dl-dark">
+				<span class="eyebrow">Na tamnoj podlozi</span>
+				<div class="blog-grid">
+					<article class="blog-card">
+						<div class="blog-card-meta"><time class="mono" datetime="2026-10-24">24/10/2026</time><span class="mono example-label">Automatizacija</span></div>
+						<h2>On carbon, gold takes over</h2>
+						<p>Text goes paper, secondary text #ceccc1, borders #76766e. Hover, focus and eyebrow squares switch from blue to gold.</p>
+					</article>
+					<div class="blog-empty">
+						<p class="mono">Uskoro</p>
+						<h2>Empty and quiet states</h2>
+						<p>A gold mono label, a heading, one muted line, and a #76766e rule above.</p>
+					</div>
+				</div>
+			</div>
+			<h3 class="dl-subhead">Reading</h3>
+			<div class="dl-wide dl-reading">
+				<div class="article-body">
+					<p class="article-lead">An article lead is larger and slightly tightened, then the body settles at 18px with generous leading.</p>
+					<p>Links in articles are <a href="#components">blue and underlined</a>, inline <code>code</code> sits on stock, and list markers are blue:</p>
+					<ul>
+						<li>One idea per item.</li>
+						<li>Bold the label, not the whole line.</li>
+					</ul>
+					<aside class="article-callout" aria-label="Napomena">
+						<p class="mono">Napomena</p>
+						<p>A callout is a short, useful aside with a 4px blue rule. Not another full-colour section.</p>
+					</aside>
+					<blockquote>
+						<p>Jednostavnim rješenjima mogu se postići veliki rezultati.</p>
+						<cite>Erik Jermaniš</cite>
+					</blockquote>
+				</div>
+				<p class="dl-caption"><code>.article-body · .article-lead · .article-callout · blockquote · .article-code</code></p>
+			</div>
+		</div>
+	</section>
+}
+
+templ dlImagery() {
+	<section class="section dl-section dl-section--paper" id="imagery" aria-labelledby="imagery-title">
+		<div class="wrap">
+			@dlHead("imagery", "06 Imagery", "A logo, one face, and drawings of the work") {
+				<p>The brand has very few images, and each one has a job.</p>
+			}
+			<div class="dl-imagery">
+				<figure>
+					<div class="dl-logo-row">
+						<img src="/assets/eriksoftware_logo.svg" width="96" height="96" alt="Erik Software logo"/>
+						<div class="brand dl-brand"><img src="/assets/eriksoftware_logo.svg" width="42" height="42" alt=""/><span>Erik Software</span></div>
+					</div>
+					<figcaption><b>Logo</b>A carbon square with “ES” in stock and a slash in #7b8efb. Always square, never recoloured, never on a busy photo. Beside it the name is set in mono, uppercase. Files: <code>eriksoftware_logo.svg</code>, <code>favicon.svg</code>.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-photo"><img src="/assets/profil_web.jpg" width="120" height="120" alt="Erik Jermaniš" loading="lazy"/></div>
+					<figcaption><b>Photo</b>One portrait, cropped square, with a hard blue offset shadow. No circles, no filters. It appears next to things I say: the hero, answers, the author note.</figcaption>
+				</figure>
+				<figure>
+					<div class="dl-stage dl-stage--grid">
+						<div class="mock">
+							<div class="mock-head"><span>Vaš alat</span><i></i></div>
+							<ul class="mock-list">
+								<li><span>Narudžbe za sutra</span><b class="fit-n">14</b></li>
+								<li><span>Računi kupcima</span><b class="mock-tag mock-tag--blue">automatski</b></li>
+							</ul>
+						</div>
+					</div>
+					<figcaption><b>Illustration</b>Built in HTML and CSS from the components above, on grid paper. It shows what the work produces, in the client’s words. Blog covers and social images use the same idea (see <code>tools/cover-image</code>).</figcaption>
+				</figure>
+			</div>
+			<div class="dl-split">
+				<div>
+					<h3>Icons</h3>
+					<p>There is no icon set. A handful of glyphs do the work, in the type itself: <span class="dl-glyphs"><b>✓</b><b>→</b><b>←</b><b>↑</b><b>↗</b><b>+</b><b>−</b><b>›</b><b>/</b></span>. Small UI marks (the eyebrow square, the window dots, the lock, the menu bars) are drawn in CSS.</p>
+				</div>
+				<div>
+					<h3>Avoid</h3>
+					<ul class="dl-list">
+						<li>Stock photos, 3D renders, AI-generated people.</li>
+						<li>Emoji in the interface.</li>
+						<li>Gradients, glows, glass and soft drop shadows.</li>
+						<li>Rounded corners and pill buttons.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ dlMotion() {
+	<section class="section dl-section" id="motion" aria-labelledby="motion-title">
+		<div class="wrap">
+			@dlHead("motion", "07 Motion", "Things stamp, type and fill, once") {
+				<p>Motion explains a result: a tag lands, a line is typed, a bar fills. It plays once (or when a step becomes active), never loops for attention, and is switched off under <code>prefers-reduced-motion</code>. Without JavaScript the final state shows.</p>
+			}
+			<div class="dl-motion" id="dl-motion">
+				<div class="dl-motion-cell">
+					<div class="dl-m-stage"><b class="mock-tag mock-tag--blue dl-m-stamp">automatski</b></div>
+					<p><b>Stamp</b><code>story-stamp · 0.35s · cubic-bezier(0.3, 1.6, 0.6, 1)</code>Tags, ticks, prices landing.</p>
+				</div>
+				<div class="dl-motion-cell">
+					<div class="dl-m-stage"><span class="dl-m-tilt-wrap"><span class="mock-stamp dl-m-tilt">Idemo dalje ✓</span></span></div>
+					<p><b>Tilted stamp</b><code>story-stamp-tilted · 0.4s</code>An approval on a sketch.</p>
+				</div>
+				<div class="dl-motion-cell">
+					<div class="dl-m-stage"><span class="dl-m-type">› gradim uz AI</span></div>
+					<p><b>Type</b><code>story-type · steps(14)</code>Terminal lines, then a blinking gold caret.</p>
+				</div>
+				<div class="dl-motion-cell">
+					<div class="dl-m-stage"><span class="dl-m-bar"><i></i></span></div>
+					<p><b>Fill</b><code>story-fill · linear</code>Progress through steps; 3px blue on rule.</p>
+				</div>
+				<div class="dl-motion-cell">
+					<div class="dl-m-stage"><span class="mock-toast dl-m-drop"><span class="mock-check">✓</span><strong>Spremno</strong></span></div>
+					<p><b>Drop</b><code>story-drop · 0.5s</code>A toast arriving from above.</p>
+				</div>
+				<div class="dl-motion-cell">
+					<div class="dl-m-stage"><span class="dl-m-grow"><i></i></span></div>
+					<p><b>Grow</b><code>story-grow · 0.7s</code>Bars in a chart, from the left.</p>
+				</div>
+			</div>
+			<p class="dl-motion-actions"><button class="story-btn dl-replay" type="button" aria-controls="dl-motion">↻</button><span class="mono">Replay</span></p>
+			@dlCode("Stamp, as used on the site", designStampCSS)
+		</div>
+		<script>
+			(() => {
+				const box = document.getElementById("dl-motion");
+				const play = () => {
+					box.classList.remove("is-playing");
+					void box.offsetWidth;
+					box.classList.add("is-playing");
+				};
+				document.querySelector(".dl-replay").addEventListener("click", play);
+				play();
+			})();
+		</script>
+	</section>
+}
+
+templ dlVoice() {
+	<section class="section dl-section dl-section--paper" id="voice" aria-labelledby="voice-title">
+		<div class="wrap">
+			@dlHead("voice", "08 Voice", "One person, speaking plainly") {
+				<p>The words carry as much of the brand as the colours. Copy is Croatian, written by me, to the owner of a small business.</p>
+			}
+			<div class="dl-principles dl-voice">
+				<div>
+					<span class="step-number">Ja, ne mi</span>
+					<h3>First person singular</h3>
+					<p>“Skiciram”, “Gradim”, “Pomažem Vam”. It is one person, so never “we” or “our team”.</p>
+				</div>
+				<div>
+					<span class="step-number">Vi</span>
+					<h3>Formal, capitalised You</h3>
+					<p>Always Vi, Vam, Vaš, Vašu, capitalised, mid-sentence too. Polite, never stiff.</p>
+				</div>
+				<div>
+					<span class="step-number">Konkretno</span>
+					<h3>Concrete over clever</h3>
+					<p>Name the bakery, the invoice, the order list. No “digital transformation”, “synergy” or “innovative solutions”.</p>
+				</div>
+				<div>
+					<span class="step-number">Kratko</span>
+					<h3>Short sentences</h3>
+					<p>Headings are statements. Tags are a verb and a full stop: “Razgovaramo.” One idea per sentence.</p>
+				</div>
+				<div>
+					<span class="step-number">Iskreno</span>
+					<h3>Open about money and limits</h3>
+					<p>Prices are on the page, one number per service. Say when something isn’t worth doing: “ako nema prostora za poboljšanje, tu stajemo”.</p>
+				</div>
+				<div>
+					<span class="step-number">Software</span>
+					<h3>House words</h3>
+					<p>“Software” (not “softver”) for the noun, “softverski inženjer” for the job, “AI” not “umjetna inteligencija”, “alat”, “rješenje”.</p>
+				</div>
+			</div>
+			<h3 class="dl-subhead">Formatting</h3>
+			<div class="dl-table-scroll">
+				<table class="dl-table">
+					<thead><tr><th scope="col">What</th><th scope="col">Write</th><th scope="col">Not</th></tr></thead>
+					<tbody>
+						<tr><td>Prices</td><td><code>2.000–8.000&nbsp;€</code>, <code>80&nbsp;€ / sat</code>, <code>od 950&nbsp;€ / god.</code></td><td>€2000, 80€/h, 2000-8000 EUR</td></tr>
+						<tr><td>Money with cents</td><td><code>1.234,50&nbsp;€</code> (dot thousands, comma decimals)</td><td>1,234.50 €</td></tr>
+						<tr><td>Ranges</td><td>en dash, no spaces: <code>2.000–8.000</code></td><td>hyphen: 2.000-8.000</td></tr>
+						<tr><td>Currency</td><td>non-breaking space before <code>€</code></td><td>a line break between number and €</td></tr>
+						<tr><td>Dates</td><td><code>24/10/2026</code> (day/month/year, two digits)</td><td>10/24/2026, 24.10.2026.</td></tr>
+						<tr><td>Quotes</td><td><code>„Ne znam odakle početi.”</code></td><td>"straight quotes"</td></tr>
+						<tr><td>Step numbers</td><td><code>01</code>, <code>02</code> (two digits, mono, blue)</td><td>1., Step 1</td></tr>
+						<tr><td>Contact</td><td><code>erik@eriksoftware.hr</code> · <code>099 330 1977</code></td><td>a contact form</td></tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+}
+
+templ dlElsewhere() {
+	<section class="section dl-section" id="elsewhere" aria-labelledby="elsewhere-title">
+		<div class="wrap">
+			@dlHead("elsewhere", "09 Other media", "Same tokens, different jobs") {
+				<p>Print and apps keep the colours, fonts, borders and colour meaning. What changes is density and size.</p>
+			}
+			<div class="dl-split">
+				<div>
+					<h3>Documents (typsting)</h3>
+					<p>The Typst templates in <code>typsting/template/offer.typ</code> mirror these tokens and are imported by the card, letter and handout templates. Fonts are bundled in <code>typsting/fonts</code>.</p>
+					<div class="dl-table-scroll">
+						<table class="dl-table">
+							<thead><tr><th scope="col">Web</th><th scope="col">Typst</th></tr></thead>
+							<tbody>
+								<tr><td><code>.mono</code></td><td><code>mono-label()</code>, 7pt</td></tr>
+								<tr><td><code>.eyebrow</code></td><td><code>eyebrow()</code>, 5pt blue square</td></tr>
+								<tr><td><code>.hero-card</code> shadow</td><td><code>shadow-card()</code>, 5pt offset</td></tr>
+								<tr><td><code>.article-callout</code></td><td><code>note()</code>, 3pt blue rule</td></tr>
+								<tr><td>numbered tiles</td><td><code>feature-strip()</code>, <code>step-row()</code></td></tr>
+								<tr><td>price formatting</td><td><code>money()</code></td></tr>
+							</tbody>
+						</table>
+					</div>
+					<ul class="dl-list">
+						<li>Body text 10–10.5pt, mono labels 6.5–7.5pt, borders 1pt carbon, hairlines 0.4–0.5pt rule.</li>
+						<li>Offers use paper as the page colour; letters are printed on white, with stock only inside boxes.</li>
+						<li>Shadows shrink with the medium: 8px on screen is about 5pt on A4.</li>
+					</ul>
+				</div>
+				<div>
+					<h3>Apps (CRM and tools)</h3>
+					<p>An app is used every day rather than read once, so it is denser and quieter than the site, with the same parts underneath.</p>
+					<ul class="dl-list">
+						<li>Copy the <code>:root</code> tokens below. Stock for the app background, paper for panels and tables, carbon for the top bar or sidebar.</li>
+						<li>Base text 15–16px; headings stop around 32px. Display sizes are for marketing pages only.</li>
+						<li>Keep the colour meaning for status: <span class="story-tag dl-inline-tag">Čeka klijenta</span> gold when the next move is the client’s, <span class="story-tag story-tag--me dl-inline-tag">Moj red</span> blue when it is mine. Muted outline tags (<code>.mock-tag</code>) for neutral states.</li>
+						<li>Tables and lists use the joined-grid borders and rule hairlines; no zebra stripes.</li>
+						<li>Forms: carbon 1px inputs on paper, mono labels above, a blue focus outline. The primary button is the carbon CTA.</li>
+						<li>Reserve the 8px blue shadow for the one panel a screen is about, if any.</li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</section>
+}
+
+templ dlTokens() {
+	<section class="section dl-section dl-section--paper" id="tokens" aria-labelledby="tokens-title">
+		<div class="wrap">
+			@dlHead("tokens", "10 Tokens", "Copy, paste, stay in sync") {
+				<p>Change a value in <code>styles.css</code> first, then here and in typsting. A test fails if this page and <code>styles.css</code> disagree.</p>
+			}
+			<div class="dl-split">
+				@dlCode("CSS", designTokensCSS)
+				@dlCode("Typst", designTokensTypst)
+			</div>
+			@dlCode("Grid paper", designGridCSS)
+		</div>
+	</section>
+}

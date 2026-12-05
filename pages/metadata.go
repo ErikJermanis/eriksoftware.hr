@@ -17,6 +17,25 @@ type metadata struct {
 	Social                        blog.Image
 	PublishedAt, ModifiedAt       string
 	Schema                        any
+	// Lang is the page language; empty means Croatian, like the rest of the site.
+	Lang string
+	// Stylesheet is an extra stylesheet loaded after styles.css, for a page
+	// whose styles nothing else needs.
+	Stylesheet string
+}
+
+func (m metadata) lang() string {
+	if m.Lang != "" {
+		return m.Lang
+	}
+	return "hr"
+}
+
+func (m metadata) locale() string {
+	if m.lang() == "en" {
+		return "en_US"
+	}
+	return "hr_HR"
 }
 
 func (m metadata) kind() string {

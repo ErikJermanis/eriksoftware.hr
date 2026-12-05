@@ -17,7 +17,11 @@ Croatian-language site built with Go, [templ](https://templ.guide/), and plain C
 - `public/`: embedded files served at `/assets/<path>`. Keep post images in `public/blog/<slug>/`.
 - `tools/cover-image/`: HTML templates and scripts for rendering cover images (e.g. Eduza educations) in the site's style. Not part of the build; see [its README](tools/cover-image/README.md).
 
-Routes: `/`, `/blog`, `/blog/{slug}`, `/blog/feed.xml`, `/sitemap.xml`, `/robots.txt`, `/favicon.ico`. Unknown or unpublished posts return 404; trailing blog slashes redirect to the canonical path.
+Routes: `/`, `/blog`, `/blog/{slug}`, `/blog/feed.xml`, `/design-language`, `/sitemap.xml`, `/robots.txt`, `/favicon.ico`. Unknown or unpublished posts return 404; trailing blog slashes redirect to the canonical path.
+
+## Design language
+
+`/design-language` (`pages/design_language.templ`) documents the brand for this site, the typsting documents and the CRM, using the live `styles.css`. It is served with `noindex`, left out of the sitemap and not linked anywhere; never add it to `robots.txt`, or crawlers can't see the noindex. Its page-only styles live in `public/design-language.css`. A test fails if its colour tokens drift from `:root` in `styles.css`.
 
 ## Publication and SEO
 

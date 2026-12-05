@@ -121,6 +121,48 @@ func TestExampleBlogIsNotIndexed(t *testing.T) {
 	}
 }
 
+func TestDesignLanguageIsHiddenFromSearch(t *testing.T) {
+	handler := testHandler(t)
+	response := request(t, handler, "/design-language")
+	if response.Code != http.StatusOK {
+		t.Fatalf("design language status = %d", response.Code)
+	}
+	if got := response.Header().Get("X-Robots-Tag"); got != "noindex, follow" {
+		t.Errorf("X-Robots-Tag = %q", got)
+	}
+	page := response.Body.String()
+	for _, want := range []string{
+		`<html lang="en">`,
+		`<meta name="robots" content="noindex, follow">`,
+		`<link rel="canonical" href="https://eriksoftware.hr/design-language">`,
+		`<link rel="stylesheet" href="/assets/design-language.css">`,
+		`<meta property="og:locale" content="en_US">`,
+		`id="tokens"`,
+	} {
+		if !strings.Contains(page, want) {
+			t.Errorf("design language missing %q", want)
+		}
+	}
+	if status := request(t, handler, "/assets/design-language.css").Code; status != http.StatusOK {
+		t.Errorf("design-language.css status = %d", status)
+	}
+	if strings.Contains(request(t, handler, "/sitemap.xml").Body.String(), "design-language") {
+		t.Error("design language listed in sitemap")
+	}
+	// A robots.txt Disallow would stop crawlers from ever seeing the noindex.
+	if strings.Contains(request(t, handler, "/robots.txt").Body.String(), "design-language") {
+		t.Error("robots.txt mentions design language")
+	}
+	for _, path := range []string{"/", "/blog"} {
+		if strings.Contains(request(t, handler, path).Body.String(), "/design-language") {
+			t.Errorf("%s links to the design language", path)
+		}
+	}
+	if strings.Contains(request(t, handler, "/").Body.String(), "design-language.css") {
+		t.Error("homepage loads the design language stylesheet")
+	}
+}
+
 func TestStaticAssetsAndUnknownRoutes(t *testing.T) {
 	handler := testHandler(t)
 	for _, path := range []string{"/assets/eriksoftware_logo.svg", "/assets/styles.css", "/assets/social-sharing.jpg", "/assets/favicon.svg", "/assets/apple-touch-icon.png", "/assets/blog-process.svg", "/assets/blog-decision.svg", "/assets/blog/example/hero.jpg", "/assets/blog/example/hero-800.jpg", "/assets/blog/example/hero-1200.jpg", "/assets/blog/example/social.jpg", "/assets/blog/example/workflow.svg", "/assets/blog/example/process-notes.svg", "/favicon.ico", "/robots.txt", "/sitemap.xml", "/blog/feed.xml"} {
